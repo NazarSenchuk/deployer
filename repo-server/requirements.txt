@@ -1,0 +1,10 @@
+-e ../common
+fastapi
+uvicorn
+pydantic
+python-dotenv
+pytest
+httpx
+SQLAlchemy
+asyncpg
+pygit2
