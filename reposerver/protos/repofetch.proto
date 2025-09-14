@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+
+service  RepoFetchService{
+  rpc Fetch(RepoFetchRequest) returns (RepoFetchResponse);
+} 
+
+message RepoFetchRequest{
+    string repoId = 1;
+}
+
+
+
+message RepoFetchResponse{
+    common.Status status = 1; 
+    string message =2 ; 
+    common.RepoInfo info =3 ;  
+}

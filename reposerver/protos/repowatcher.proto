@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+service RepoWatcherService {
+  // Add a repository to periodic watching
+  rpc AddWatcher(AddWatcherRequest) returns (AddWatcherResponse);
+  
+  // Remove a repository from periodic watching
+  rpc RemoveWatcher(RemoveWatcherRequest) returns (RemoveWatcherResponse);
+  
+  // Client subscribes to changes for a repo. Server streams messages.
+  rpc WatchRepo(WatchRequest) returns (stream WatchResponse);
+  
+  // List all watched repositories
+  rpc ListWatchers(ListWatchersRequest) returns (ListWatchersResponse);
+  
+  // Update watcher configuration
+  rpc UpdateWatcher(UpdateWatcherRequest) returns (UpdateWatcherResponse);
+}
+
+message AddWatcherRequest {
+  string repo_id = 1;
+  int32 check_interval = 2;  // Check interval in seconds (default: 300)
+  bool auto_fetch = 3;       // Automatically fetch updates (default: true)
+}
+
+message AddWatcherResponse {
+  string repo_id = 1;
+  string watcher_id = 2;
+  common.Status status = 3;
+  string message = 4;
+}
+
+message RemoveWatcherRequest {
+  string repo_id = 1;
+  string watcher_id = 2;
+}
+
+message RemoveWatcherResponse {
+  string repo_id = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message WatchRequest {
+  string repo_id = 1;
+}
+
+message WatchResponse {
+  string repo_id = 1;
+  string commit_hash = 2;
+  string author = 3;
+  string message = 4;
+  int64 timestamp = 5;
+  string event_type = 6;  // "new_commit", "branch_update", etc.
+}
+
+message ListWatchersRequest {
+  // Empty for now, could add filtering later
+}
+
+message ListWatchersResponse {
+  repeated WatcherInfo watchers = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message UpdateWatcherRequest {
+  string repo_id = 1;
+  string watcher_id = 2;
+  int32 check_interval = 3;
+  bool auto_fetch = 4;
+}
+
+message UpdateWatcherResponse {
+  string repo_id = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message WatcherInfo {
+  string watcher_id = 1;
+  string repo_id = 2;
+  int32 check_interval = 3;
+  bool auto_fetch = 4;
+  bool is_active = 5;
+  int64 last_check = 6;
+  int64 created_at = 7;
+}

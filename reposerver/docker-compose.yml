@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  repo-server:
+    build: .
+    ports:
+      - "50051:50051"  # gRPC server
+      - "5000:5000"    # HTTP webhook gateway
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - PYTHONPATH=/app/src
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

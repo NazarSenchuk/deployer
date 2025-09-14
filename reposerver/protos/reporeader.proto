@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+service RepoReaderService {
+    rpc Read(RepoReaderRequest) returns (RepoReaderResponse);
+    rpc SearchInRepo(RepoSearchRequest) returns (RepoSearchResponse);
+}
+
+message RepoReaderRequest {
+    string filepath = 1;
+    string repoid = 2;
+}
+
+
+message RepoReaderResponse {
+    common.Status status =1 ;
+    string message = 2;
+    oneof content {
+        common.FileContent file = 3;
+        common.DirEntry dir = 4; 
+
+    }
+}
+
+
+message RepoSearchRequest {
+    string searchable = 1 ;
+    string repoid = 2;
+}
+
+message RepoSearchResponse {
+    common.Status status = 1;
+    string message = 2;
+    string matches = 3;
+}

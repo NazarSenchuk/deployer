@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+service RepoDeleteService {
+    rpc Delete(RepoDeleteRequest) returns (RepoDeleteResponse);
+    
+}
+
+
+message RepoDeleteRequest{
+    string repoId = 1; 
+}
+
+
+
+message RepoDeleteResponse {
+    common.Status  status = 1; 
+    string message =2 ;
+    string repoId = 3; 
+
+
+}

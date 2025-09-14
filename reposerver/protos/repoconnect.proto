@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+
+service RepoConnectService {
+  rpc Connect(RepoConnectRequest) returns (RepoConnectResponse);
+}
+
+
+
+message RepoConnectRequest {
+  string repo_url = 1;
+  string branch = 2; 
+  common.RepoType type = 3;
+  string ssh_key = 4; 
+}
+
+message RepoConnectResponse {
+  common.Status status = 1;
+  string message = 2;         
+  common.RepoInfo repo_info = 3; 
+}

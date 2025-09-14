@@ -1,0 +1,74 @@
+# gRPC Repository Server Configuration
+
+# Server settings
+server:
+  host: "0.0.0.0"
+  port: 50051
+  max_workers: 10
+  max_send_message_length: 104857600  # 100MB
+  max_receive_message_length: 104857600  # 100MB
+  so_reuseport: true
+
+# Database settings
+database:
+  url: "sqlite:///data/repos.db"
+  pool_size: 10
+  max_overflow: 20
+  pool_pre_ping: true
+  echo: false
+
+# Git operations settings
+git:
+  base_path: "/tmp/repos"
+  clone_timeout: 300  # 5 minutes
+  max_retries: 3
+  retry_delay: 2  # seconds
+  enable_ssh: true
+  ssh_key_path: null
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/repo_server.log"
+  max_file_size: 10485760  # 10MB
+  backup_count: 5
+  enable_console: true
+  enable_file: true
+
+# Security settings
+security:
+  enable_rate_limiting: true
+  max_requests_per_hour: 1000
+  max_repo_size_mb: 1000  # 1GB
+  allowed_repo_urls: []  # Empty means all allowed
+  blocked_repo_urls: []  # List of blocked URLs
+  enable_ssh_validation: true
+
+# Cache settings
+cache:
+  enable_redis: false
+  redis_url: "redis://localhost:6379/0"
+  default_ttl: 3600  # 1 hour
+  enable_memory_cache: true
+  memory_cache_size: 1000
+
+# Watcher settings
+watcher:
+  enabled: true
+  period: 30  # Check every 30 seconds
+  max_concurrent: 5  # Maximum concurrent watcher checks
+
+# Webhook settings
+webhook:
+  enabled: true
+  secret: "your-webhook-secret"  # Change this in production
+  timeout: 30  # Webhook processing timeout in seconds
+  max_requests_per_minute: 100  # Rate limiting
+  max_payload_size: 1048576  # 1MB max payload
+  enable_ip_whitelist: false  # Enable GitHub IP whitelisting
+
+# Environment settings
+environment: "development"
+debug: false
+

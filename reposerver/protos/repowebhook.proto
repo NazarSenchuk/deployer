@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+import "common.proto";
+
+package repo.server.v1;
+
+service RepoWebhookService {
+  // Add a repository to webhook monitoring
+  rpc AddWebhook(AddWebhookRequest) returns (AddWebhookResponse);
+  
+  // Remove a repository from webhook monitoring
+  rpc RemoveWebhook(RemoveWebhookRequest) returns (RemoveWebhookResponse);
+  
+  // Process incoming webhook (called by external webhook providers)
+  rpc ProcessWebhook(ProcessWebhookRequest) returns (ProcessWebhookResponse);
+  
+  // List webhook configurations
+  rpc ListWebhooks(ListWebhooksRequest) returns (ListWebhooksResponse);
+}
+
+message AddWebhookRequest {
+  string repo_id = 1;
+  string webhook_url = 2;  // URL to receive webhooks
+  string secret = 3;       // Webhook secret for validation
+  repeated string events = 4;  // Events to listen for (push, pull_request, etc.)
+}
+
+message AddWebhookResponse {
+  string repo_id = 1;
+  string webhook_id = 2;
+  common.Status status = 3;
+  string message = 4;
+}
+
+message RemoveWebhookRequest {
+  string repo_id = 1;
+  string webhook_id = 2;
+}
+
+message RemoveWebhookResponse {
+  string repo_id = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message ProcessWebhookRequest {
+  string repo_id = 1;
+  string event_type = 2;  // push, pull_request, etc.
+  string payload = 3;     // JSON payload from webhook provider
+  string signature = 4;   // Webhook signature for validation
+}
+
+message ProcessWebhookResponse {
+  string repo_id = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message ListWebhooksRequest {
+  string repo_id = 1;  // Optional: filter by repo
+}
+
+message ListWebhooksResponse {
+  repeated WebhookInfo webhooks = 1;
+  common.Status status = 2;
+  string message = 3;
+}
+
+message WebhookInfo {
+  string webhook_id = 1;
+  string repo_id = 2;
+  string webhook_url = 3;
+  repeated string events = 4;
+  bool is_active = 5;
+  int64 created_at = 6;
+}
